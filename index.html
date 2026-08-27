@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>装机大冒险 · 从零开始的 DIY 装机闯关指南</title>
+<meta name="description" content="专为零基础新手设计的 DIY 装机闯关教程：认识配件、选型避坑、兼容性自检、手把手组装、系统安装与故障排查，全程通俗易懂。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== 顶部栏 ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="logo" id="logoBtn" title="回到首页">
+      <span class="logo-icon">🖥️</span>
+      <span class="logo-text">装机大冒险</span>
+    </div>
+    <div class="progress-wrap" title="总闯关进度">
+      <div class="progress-bar">
+        <span class="progress-fill" id="progressFill"></span>
+      </div>
+      <span class="progress-text" id="progressText">0 / 11</span>
+    </div>
+    <button class="btn btn-ghost" id="toolsToggle" title="装机工具箱">🧰 工具箱</button>
+    <button class="btn btn-ghost" id="achToggle" title="成就展览室">🏆 成就<span class="ach-count-badge" id="achCountBadge">0/15</span></button>
+    <button class="btn btn-ghost" id="mapToggle" aria-label="打开关卡地图">🗺️ 关卡地图</button>
+  </div>
+</header>
+
+<!-- ===== 工具箱 ===== -->
+<div class="tools-overlay" id="toolsOverlay" hidden>
+  <div class="tools-panel">
+    <div class="tools-head">
+      <h2>🧰 装机工具箱</h2>
+      <div class="tools-tabs">
+        <button class="tool-tab active" data-tool="budget">💰 预算分配</button>
+        <button class="tool-tab" data-tool="check">✅ 兼容性自查</button>
+        <button class="tool-tab" data-tool="list">📝 我的装机清单</button>
+      </div>
+      <button class="btn btn-ghost" id="toolsClose">✕ 关闭</button>
+    </div>
+    <div class="tool-pane active" id="pane-budget"></div>
+    <div class="tool-pane" id="pane-check"></div>
+    <div class="tool-pane" id="pane-list"></div>
+  </div>
+</div>
+
+<!-- ===== 成就展览室 ===== -->
+<div class="ach-room-overlay" id="achRoomOverlay" hidden>
+  <div class="ach-room">
+    <div class="ach-room-head">
+      <h2>🏆 成就展览室</h2>
+      <p class="ach-room-sub" id="achRoomSub"></p>
+      <button class="btn btn-ghost" id="achRoomClose">✕ 关闭</button>
+    </div>
+    <div class="ach-room-grid" id="achRoomGrid"><!-- JS 生成 --></div>
+    <div class="ach-room-foot">
+      <p class="ach-room-note">💡 每通关一关、使用预算计算器、勾完兼容性清单，都能解锁成就哦！</p>
+      <button class="btn btn-ghost" id="achSoundToggle">🔊 音效：开</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 关卡地图抽屉 ===== -->
+<div class="map-overlay" id="mapOverlay" hidden></div>
+<aside class="map-panel" id="mapPanel" hidden>
+  <div class="map-head">
+    <h2>🗺️ 闯关地图</h2>
+    <button class="btn btn-ghost" id="mapClose">✕ 收起</button>
+  </div>
+  <div class="map-levels" id="mapLevels"><!-- JS 生成 --></div>
+  <div class="map-foot">
+    <p id="mapProgressNote"></p>
+    <button class="btn btn-primary" id="mapReset">🔄 重置全部进度</button>
+  </div>
+</aside>
+
+<main class="site-main">
+
+  <!-- ===== 首页英雄区 ===== -->
+  <section class="hero" id="heroView">
+    <div class="hero-badge">🎮 零基础 · 闯关式教程</div>
+    <h1 class="hero-title">从零开始，亲手装一台<br>属于你的电脑</h1>
+    <p class="hero-sub">
+      完全不懂硬件也没关系！这里把装机拆成 <strong>11 个关卡</strong>，
+      像玩游戏一样一关一关打下去——从认识配件到点亮开机，
+      每一步都讲得清清楚楚，通关还能解锁 <strong>15 个成就</strong> 哦！
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg" id="startBtn">🚀 开始闯关</button>
+      <button class="btn btn-ghost btn-lg" id="resumeBtn" hidden>▶️ 继续闯关</button>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><span class="stat-num" id="statDone">0</span><span class="stat-label">已通关</span></div>
+      <div class="stat"><span class="stat-num">11</span><span class="stat-label">总关卡</span></div>
+      <div class="stat"><span class="stat-num">15</span><span class="stat-label">可解锁成就</span></div>
+    </div>
+    <div class="hero-tip">
+      💡 <strong>新手提示：</strong>教程是串行闯关制，必须按顺序学。
+      每一关结尾有小测验，答对了才能解锁下一关——放心，答案都在本关内容里，认真看就能过！
+    </div>
+  </section>
+
+  <!-- ===== 关卡内容区（JS 渲染） ===== -->
+  <section class="level-view" id="levelView" hidden></section>
+
+</main>
+
+<footer class="site-foot">
+  <p>🖥️ 装机大冒险 · 送给所有想亲手装机的朋友</p>
+  <p class="foot-small">价格与型号仅供参考，市场行情实时变动 · 建议以京东/淘宝实际售价为准</p>
+</footer>
+
+<!-- 通关弹窗 -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal">
+    <div class="modal-emoji" id="modalEmoji">🎉</div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-desc" id="modalDesc"></p>
+    <button class="btn btn-primary" id="modalBtn">继续</button>
+  </div>
+</div>
+
+<!-- Steam 风格成就解锁弹窗（右下角） -->
+<div class="ach-toast" id="achToast" hidden>
+  <div class="ach-toast-icon" id="achToastIcon">🏅</div>
+  <div class="ach-toast-body">
+    <div class="ach-toast-title">✨ 成就已解锁！</div>
+    <div class="ach-toast-name" id="achToastName"></div>
+    <div class="ach-toast-desc" id="achToastDesc"></div>
+  </div>
+  <div class="ach-toast-pop" id="achToastPop">+1</div>
+</div>
+
+<script src="js/data-shared.js"></script>
+<script src="js/data-core.js"></script>
+<script src="js/data-hardware.js"></script>
+<script src="js/data-build.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
