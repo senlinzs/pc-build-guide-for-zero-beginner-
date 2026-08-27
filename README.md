@@ -59,6 +59,11 @@ pc-build-guide/
 
 <!-- 运行后给网页截 1–2 张图，放入 docs/ 并替换下面路径即可 -->
 ![预览图](docs/preview.png)
+![预览图](docs/wechat_6.png)
+![预览图](docs/Screen2.png)
+![预览图](docs/Screen3.png)
+![预览图](docs/Screen4.png)
+![预览图](docs/Screen5.png)
 
 > 还没有截图？可暂时删掉上面这行，或运行项目后截图保存到 `docs/preview.png`。
 
